@@ -1,0 +1,21 @@
+set_property PACKAGE_PIN T10 [get_ports {button[0]}]
+set_property PACKAGE_PIN T11 [get_ports {button[1]}]
+set_property PACKAGE_PIN T15 [get_ports {button[2]}]
+set_property PACKAGE_PIN T14 [get_ports {button[3]}]
+set_property PACKAGE_PIN V20 [get_ports {LED[0]}]
+set_property PACKAGE_PIN W19 [get_ports {LED[1]}]
+set_property PACKAGE_PIN W18 [get_ports {LED[2]}]
+set_property PACKAGE_PIN V18 [get_ports {LED[3]}]
+set_property PACKAGE_PIN V17 [get_ports {LED[4]}]
+
+set_property IOSTANDARD LVCMOS33 [get_ports {button[2]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {button[1]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {button[3]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {button[0]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {LED[1]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {LED[0]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {LED[2]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {LED[3]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {LED[4]}]
+
+
