@@ -26,8 +26,8 @@ module Encoder
     assign p[1] = x[0] ^ x[2] ^ x[3];
     assign p[2] = x[1] ^ x[2] ^ x[3];
 
-    assign o[6:0] = {
-        p[0], p[1], x[1], p[2], x[2], x[3], x[4]
+    assign o = {
+        p[0], p[1], x[0], p[2], x[1], x[2], x[3]
     };
 
 endmodule

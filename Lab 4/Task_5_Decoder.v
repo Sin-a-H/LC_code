@@ -8,7 +8,7 @@ module top_module
     output wire a, b, c, d, e, f, g
 );
 
-    wire Hex [3:0];
+    wire [3:0] Hex;
 
     Decoder decoder_inst (
         .xp(Dip),
@@ -27,10 +27,10 @@ module Decoder
 );
 
     wire [3:0] x = {
-        xp[7], xp[6], xp[5], xp[3]
+        xp[1], xp[2], xp[3], xp[5]
     };
     wire [2:0] p = {
-        xp[4], xp[2], xp[1]
+        xp[4], xp[6], xp[7]
     };
 
     assign c[0] = p[0] ^ x[0] ^ x[1] ^ x[3];
