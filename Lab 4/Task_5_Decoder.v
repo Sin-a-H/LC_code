@@ -1,23 +1,31 @@
 `timescale 1ns / 1ps
 `default_nettype none
 
-module top_module
-(
-    input wire [7:1] Dip,
-    output wire [4:1] LED,
-    output wire a, b, c, d, e, f, g
-);
+module extensionBoard(
+    input wire [1:0] Push_button,
+    input wire [7:0] DIP_switch,
+    output wire a,b,c,d,e,f,g,
+    output wire dp,
+    output wire [3:0] digs,
+    output wire [9:0] LEDs
+    ); 
+    
+    assign digs[3:0] = 4'b0001;
 
     wire [3:0] Hex;
 
     Decoder decoder_inst (
-        .xp(Dip),
-        .y(LED),
+        .xp(DIP_switch[6:0]),
+        .y(LEDs[3:0]),
         .c(Hex)
     );
-    Hex_to_7_seg disp (.*);
+    Hex_to_7_seg disp (
+        .Hex(Hex),
+        .a(a), .b(b), .c(c), .d(d), .e(e), .f(f), .g(g)
+    );
 
 endmodule
+
 
 module Decoder
 (
@@ -26,11 +34,12 @@ module Decoder
     output wire [3:0] c
 );
 
-    wire [3:0] x = {
-        xp[1], xp[2], xp[3], xp[5]
+    wire [0:3] x;
+    assign x = {
+        xp[3], xp[5], xp[6], xp[7]
     };
-    wire [2:0] p = {
-        xp[4], xp[6], xp[7]
+    wire [0:2] p = {
+        xp[1], xp[2], xp[4]
     };
 
     assign c[0] = p[0] ^ x[0] ^ x[1] ^ x[3];
