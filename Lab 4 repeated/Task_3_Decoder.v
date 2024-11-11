@@ -31,7 +31,7 @@ module Decoder
 );
 
     always @(*) begin
-        Y = 4'b0000;
+        Y = 8'b0000_0000;
         Y[W] = En;
     end
 

@@ -42,21 +42,22 @@ module top_module_extended
     );
 
     always @(*) begin
-        if (dip[3:0] < 4'b1001 & dip[7:4] < 4'b1001) begin
+        if (dip[3:0] < 4'b1010 & dip[7:4] < 4'b1010) begin
             led[0] = decimal_out;
 
             {a, b, c, d, e, f, g} = {a_cntlr, b_cntlr, c_cntlr, d_cntlr, e_cntlr, f_cntlr, g_cntlr};
 
-            {dig3, dig2, dig1, dig0, colon} = 5'b11101;
+            {dig3, dig2, dig1, dig0, colon} = 5'b00011;
         end else begin
+            led[0] = 1'b0;
             {a, b, c, d, e, f, g} = 7'b0110000;
-            {dig2, dig1, colon} = 3'b110;
+            {dig3, dig2, dig1, dig0, colon} = 5'b00001;
 
             if (dip[3:0] > 4'b1001)
-                dig3 = 1'b0;
+                dig3 = 1'b1;
 
             if (dip[7:4] > 4'b1001)
-                dig0 = 1'b0;
+                dig0 = 1'b1;
         end
     end
 
@@ -81,9 +82,10 @@ module binary2BCD
 );
 
     always @(*) begin
-        if (num < 5'b01010)
+        if (num < 5'b01010) begin
             bcd = num [4:0];
-        else begin
+            decimal = 1'b0;
+        end else begin
             bcd = num - 5'b01010;
             decimal = 1'b1;
         end

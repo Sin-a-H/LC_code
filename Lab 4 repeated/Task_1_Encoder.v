@@ -35,7 +35,7 @@ module top_module_extended
         .g(g)
     );
 
-    assign {dig3, dig2, dig1, dig0, colon} = v ? error ? 5'b11110 : 5'b11101 :  5'b11111;
+    assign {dig3, dig2, dig1, dig0, colon} = v ? error ? 5'b01100 : 5'b00011 :  5'b00001;
 
 endmodule
 
