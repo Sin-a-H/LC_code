@@ -2,27 +2,23 @@
 `default_nettype none
 
 module top_module(
-    input wire [1:0] Push_button,
-    input wire [7:0] DIP_switch,
-    output wire a,b,c,d,e,f,g,
-    output wire dp,
-    output wire [3:0] digs,
-    output wire [9:0] LEDs
+    input wire [3:0] button_mb,         //ACTIVE LOW : lsb  -> rightmost on the board ("mb" is the short form of "main board")
+    input wire button_2, button_1,      //ACTIVE HIGH
+    input wire [7:0] dip,               //ACTIVE HIGH: lsb  -> rightmost on the board
+    output wire [4:0] led_mb,           //ACTIVE HIGH: lsb  -> rightmost on the board ("mb" is the short form of "main board")
+    output wire [9:0] led,              //ACTIVE HIGH: lsb  -> downmost on the board
+    output wire dig3, dig2, dig1, dig0, //ACTIVE HIGH: dig0 -> rightmost on the board
+    output wire a,b,c,d,e,f,g,          //ACTIVE LOW
+    output wire colon                   //ACTIVE LOW
     ); 
-    
-    assign digs[0] = 0;
-    assign digs[1] = 0;
-    assign digs[2] = 0;
-    assign digs[3] = 1;
-    assign dp = 0;
+        
+    assign dig0 = 1;
+    assign dig1 = 0;
+    assign dig2 = 0;
+    assign dig3 = 0;
+    assign colon = 1;
 
-    wire s1,s2,s3,cout;
-    wire c1,c2;
-    Full_Adder FA1(.a(DIP_switch[0]),.b(DIP_switch[3]),.cin(DIP_switch[6]),.sum(s1),.cout(c1));
-    Full_Adder FA2(.a(DIP_switch[1]),.b(DIP_switch[4]),.cin(c1),.sum(s2),.cout(c2));
-    Full_Adder FA3(.a(DIP_switch[2]),.b(DIP_switch[5]),.cin(c2),.sum(s3),.cout(cout));
-    // Hex_to_7_seg HS(.Hex[0](s1),.Hex[1](s2),.Hex[2](s3),.Hex[3](cout),.*);
-    Hex_to_7_seg HS1({s1,s2,s3,cout},a,b,c,d,e,f,g);
+    Hex_to_7_seg HS1({dip[3],dip[2],dip[1],dip[0]},a,b,c,d,e,f,g);
 
 endmodule
 
