@@ -1,0 +1,33 @@
+`timescale 1ns / 1ps
+`default_nettype none
+
+module top_module_extended
+(
+    input wire [3:0] button_mb,         //ACTIVE LOW : lsb  -> rightmost on the board ("mb" is the short form of "main board")
+    input wire button_2, button_1,      //ACTIVE HIGH
+    input wire [7:0] dip,               //ACTIVE HIGH: lsb  -> rightmost on the board
+    output wire [4:0] led_mb,           //ACTIVE HIGH: lsb  -> rightmost on the board ("mb" is the short form of "main board")
+    output wire [9:0] led,              //ACTIVE HIGH: lsb  -> downmost on the board
+    output wire dig3, dig2, dig1, dig0, //ACTIVE HIGH: dig0 -> rightmost on the board
+    output wire a,b,c,d,e,f,g,          //ACTIVE LOW
+    output wire colon                   //ACTIVE LOW
+);
+
+    StarCalculator start_inst (
+        .a(dip[2:0]),
+        .b(led[7:0])
+    );
+
+endmodule
+
+module StarCalculator (
+    input wire [2:0] a,
+    output wire [7:0] b
+);
+
+    wire [7:0] c;
+
+    assign c = {a} + {a, 3'b000} - 4'b1010;
+    assign b = {c} + {c, 1'b0};
+
+endmodule
