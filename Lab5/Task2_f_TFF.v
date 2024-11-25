@@ -13,9 +13,12 @@ module top_module(
 );
 
     wire clk = button_1;
-    always@(posedge clk)
-        led[0] <= button_2 ^ led[0];
+    reg led_0;
 
-    assign led[1] = ~led[0];
+    always@(posedge clk)
+        led_0 <= button_2 ^ led[0];
+
+    assign led[0] = led_0;
+    assign led[1] = ~led_0;
 
 endmodule
