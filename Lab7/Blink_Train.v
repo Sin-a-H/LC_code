@@ -1,5 +1,8 @@
+`timescale 1ns / 1ps
+`default_nettype none
+
 module top_module(
-        input wire clk,                     //PL clk (Programmable Logic clock) - 50_MHz
+    input wire clk,                     //PL clk (Programmable Logic clock) - 50_MHz
     input wire [3:0] button_mb,         //ACTIVE LOW : lsb  -> rightmost on the board ("mb" is the short form of "main board")
     input wire button_2, button_1,      //ACTIVE HIGH
     input wire [7:0] dip,               //ACTIVE HIGH: lsb  -> rightmost on the board
@@ -9,11 +12,11 @@ module top_module(
     output wire a,b,c,d,e,f,g,          //ACTIVE LOW
     output wire colon                   //ACTIVE LOW
 );
-    reg [4:0] Q = {5{0}};
+    reg [4:0] Q = {5{1'b0}};
     wire D;
     assign D = ~Q[0];
-    
-    reg [32:0] counter = {32{0}};
+
+    reg [32:0] counter = {32{1'b0}};
     reg [32:0] trig = 100_000_000;
 
     always @(posedge clk)begin

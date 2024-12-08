@@ -1,3 +1,6 @@
+`timescale 1ns / 1ps
+`default_nettype none
+
 module top_module(
     input wire clk,                     //PL clk (Programmable Logic clock) - 50_MHz
     input wire [3:0] button_mb,         //ACTIVE LOW : lsb  -> rightmost on the board ("mb" is the short form of "main board")
@@ -13,10 +16,11 @@ module top_module(
     reg [32:0] counter = 32'b0;
     reg led_pivot = 0;
     always @(posedge clk) begin
-        if( counter == 100_000_001)
+        if( counter == 100_000_001) begin
             led_pivot <= ~led_pivot;
             counter <= 32'b0;
-        else 
+        end
+        else
             counter <= counter + 1;
     end
     assign led[0] = led_pivot;

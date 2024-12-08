@@ -1,3 +1,6 @@
+`timescale 1ns / 1ps
+`default_nettype none
+
 module top_module(
     input wire clk,                     //PL clk (Programmable Logic clock) - 50_MHz
     input wire [3:0] button_mb,         //ACTIVE LOW : lsb  -> rightmost on the board ("mb" is the short form of "main board")
@@ -10,7 +13,7 @@ module top_module(
     output wire colon                   //ACTIVE LOW
 );
 
-    reg [4:0] Q = {1,0,0,0,0};
+    reg [4:0] Q = {1'b1,1'b0,1'b0,1'b0,1'b0};
     reg [1:0] mode = 2'b00;
     reg clk_local;
     wire D;
@@ -21,7 +24,7 @@ module top_module(
 
     always @(posedge clk_local)begin
         if(mode == 2'b11)
-            Q <= {5{1}};
+            Q <= {5{1'b1}};
         else
             Q <= {D,Q[4:1]};
     end
@@ -29,11 +32,11 @@ module top_module(
     always @(posedge button_1, posedge button_2)begin
         if(button_2 || (button_1 && !Q[2]))begin
             mode <= 2'b00;
-            Q <= {1,0,0,0,0};
+            Q = {1'b1,1'b0,1'b0,1'b0,1'b0};
         end
         else if(button_1 && Q[2] && mode != 2'b11 )begin
             mode <= mode + 1;
-            Q <= {1,0,0,0,0};
+           Q = {1'b1,1'b0,1'b0,1'b0,1'b0};
         end
     end
 
@@ -47,9 +50,9 @@ module Freq_Converter(
 
     reg [32:0] counter = 0;
     reg [32:0] trig = 100_000_000;
-    clk_out = 0;
+    // clk_out = 1'b0;
 
-    always @(posedge clk)begin
+    always @(posedge clk_in)begin
         if( counter == trig && mode != 2'b11 )begin
             clk_out <= ~clk_out;
             counter <= 0;
@@ -59,7 +62,7 @@ module Freq_Converter(
     end
 
     always @(mode)begin
-        case(mode):
+        case(mode)
         2'b00: begin 
             trig = 100_000_000;
             counter = 0;
