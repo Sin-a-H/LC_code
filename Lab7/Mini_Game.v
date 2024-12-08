@@ -15,7 +15,7 @@ module top_module(
 
     reg [4:0] Q = {1'b1,1'b0,1'b0,1'b0,1'b0};
     reg [1:0] mode = 2'b00;
-    reg clk_local;
+    wire clk_local;
     wire D;
     assign D = Q[0];
     assign led_mb = Q;
