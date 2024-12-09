@@ -12,29 +12,28 @@ module top_module(
     output wire a,b,c,d,e,f,g,          //ACTIVE LOW
     output wire colon                   //ACTIVE LOW
 );
-    reg [4:0] Q = {5{1'b0}};
+    reg [4:0] Q;
     wire D;
     assign D = ~Q[0];
-
-    reg [32:0] counter = {32{1'b0}};
-    reg [32:0] trig = 100_000_000;
+    reg [32:0] counter;
+    reg [32:0] trig;
+    assign led_mb = Q;
 
     always @(posedge clk)begin
-        if(counter == trig)begin
+        if(~button_mb[3])begin
+            counter <= 0;
+            Q <= {5{1'b0}};
+            trig <= 100_000_000;
+        end
+        else if(counter >= trig)begin
             Q <= {D,Q[4:1]};
             counter <= 0;
+            if(~button_mb[1]) // DIVIDE PERIOD BY 2 
+                trig <= trig >> 1;
+            else if(~button_mb[0]) // MULTIPLY PERIOD BY 2
+                trig <= trig << 1;
         end
         else
             counter <= counter + 1;
     end
-
-    always @(posedge button_2, posedge button_1)begin
-        if(button_2)begin // DIVIDE PERIOD BY 2 
-            trig <= trig / 2;
-        end
-        else if(button_1)begin // MULTIPLY PERIOD BY 2
-            trig <= trig * 2;
-        end
-    end
-
 endmodule

@@ -14,7 +14,7 @@ module top_module_extended
 );
 
     Alphabet_to_7_seg disp (
-        .input(dip [5:0]),
+        .inpt(dip [5:0]),
         .a(a),
         .b(b),
         .c(c),
@@ -30,12 +30,12 @@ endmodule
 
 module Alphabet_to_7_seg
 (
-    input wire [5:0] input,
+    input wire [5:0] inpt,
     output reg a, b, c, d, e, f, g
 );
 
-    always @(input) begin
-        case(input)
+    always @(inpt) begin
+        case(inpt)
             0 : {a,b,c,d,e,f,g} = ~(7'b1111110);
             1 : {a,b,c,d,e,f,g} = ~(7'b0110000);
             2 : {a,b,c,d,e,f,g} = ~(7'b1101101);
