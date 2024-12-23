@@ -50,7 +50,7 @@ module top_module_extended(
 
     counter C3 (
         .clk_in(clk10Hz),
-        .N(4'b1001),
+        .N(4'b0110),
         .Enable(DoneC2),
         .M(outC3),
         .Done(DoneC3)
@@ -72,28 +72,37 @@ module top_module_extended(
         .a(a), .b(b), .c(c), .d(d), .e(e), .f(f), .g(g)
     );
 
+    reg [31:0] trig = 32'd100_000;
+    reg [31:0] counter = 32'd0;
+
     always @(posedge clk)begin
-        case (currentBit)
-            4'b0001: begin
-                hex <= outC1;
-                currentBit <= 4'b0010;
-            end
-            4'b0010: begin
-                hex <= outC2;
-                currentBit <= 4'b0100;
-            end
-            4'b0100: begin
-                hex <= outC3;
-                currentBit <= 4'b1000;
-            end
-            4'b1000: begin
-                hex <= outC4;
-                currentBit <= 4'b0001;
-            end
-            default: begin
-                currentBit <= 4'b0001;
-            end
-        endcase
+        if(counter >= trig)begin
+            counter <= 32'b0;
+
+            case (currentBit)
+                4'b0001: begin
+                    hex <= outC2;
+                    currentBit <= 4'b0010;
+                end
+                4'b0010: begin
+                    hex <= outC3;
+                    currentBit <= 4'b0100;
+                end
+                4'b0100: begin
+                    hex <= outC4;
+                    currentBit <= 4'b1000;
+                end
+                4'b1000: begin
+                    hex <= outC1;
+                    currentBit <= 4'b0001;
+                end
+                default: begin
+                    currentBit <= 4'b0001;
+                end
+            endcase
+        end
+        else
+            counter <= counter + 1'b1;
     end
 
 
@@ -142,7 +151,7 @@ module counter (
         end
         else begin
             M_pivot <= M_pivot + Enable;
-            if (M_pivot == N) begin
+            if (M_pivot == N - 1'b1) begin
                 Done_pivot <= 1'b1;
             end
         end

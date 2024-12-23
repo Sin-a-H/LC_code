@@ -15,8 +15,8 @@ module top_module_extended(
 
     reg [3:0] hex;
 
-    reg [6:0] trig = 7'd50;
-    reg [6:0] counter = 7'd0;
+    reg [32:0] trig = 32'd50_000;
+    reg [32:0] counter = 32'd0;
     reg [3:0] currentBit = 4'b0001;
 
     always @(posedge clk)begin
@@ -43,7 +43,7 @@ module top_module_extended(
                     currentBit <= 4'b0001;
                 end
             endcase
-            counter <= 7'b0;
+            counter <= 32'b0;
         end
         else
             counter <= counter + 1'b1;

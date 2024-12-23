@@ -16,34 +16,44 @@ module top_module_extended(
     reg [35:0] studentCode = 36'h402102668;
     reg [3:0] hex;
 
-    reg [31:0] trig = 32'd10_000_000;
+    reg [31:0] trig = 32'd100_000_000;
     reg [31:0] counter = 32'd0;
+
+    reg [31:0] trig2 = 32'd100_000;
+    reg [31:0] counter2 = 32'd0;
+
     reg [3:0] currentBit = 4'b0001;
     reg [2:0] currentNum = 3'b101;
 
     always @(posedge clk)begin
 
-        case (currentBit)
-            4'b0001: begin
-                hex <= studentCode [4 * currentNum +: 4];
-                currentBit <= 4'b0010;
-            end
-            4'b0010: begin
-                hex <= studentCode [4 * currentNum + 4 +: 4];
-                currentBit <= 4'b0100;
-            end
-            4'b0100: begin
-                hex <= studentCode [4 * currentNum + 8 +: 4];
-                currentBit <= 4'b1000;
-            end
-            4'b1000: begin
-                hex <= studentCode [4 * currentNum + 12 +: 4];
-                currentBit <= 4'b0001;
-            end
-            default: begin
-                currentBit <= 4'b0001;
-            end
-        endcase
+        if(counter2 >= trig2)begin
+            counter2 <= 32'b0;
+
+            case (currentBit)
+                4'b0001: begin
+                    hex <= studentCode [(4 * currentNum + 4) +: 4];
+                    currentBit <= 4'b0010;
+                end
+                4'b0010: begin
+                    hex <= studentCode [(4 * currentNum + 8) +: 4];
+                    currentBit <= 4'b0100;
+                end
+                4'b0100: begin
+                    hex <= studentCode [(4 * currentNum + 12) +: 4];
+                    currentBit <= 4'b1000;
+                end
+                4'b1000: begin
+                    hex <= studentCode [(4 * currentNum + 0) +: 4];
+                    currentBit <= 4'b0001;
+                end
+                default: begin
+                    currentBit <= 4'b0001;
+                end
+            endcase
+        end
+        else
+            counter2 <= counter2 + 1'b1;
 
         if(counter >= trig)begin
             counter <= 32'b0;

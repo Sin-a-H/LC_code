@@ -15,8 +15,7 @@ module top_module_extended(
 
     reg [3:0] hex;
 
-    reg [32:0] trig = 32'd1;
-    // reg [32:0] trig = 32'd50_000_00;
+    reg [32:0] trig = 32'd50_000_000;
     reg [32:0] counter = 32'd0;
     reg [3:0] currentNum = 4'd0;
 
@@ -42,7 +41,7 @@ module top_module_extended(
             counter <= counter + 1'b1;
     end
 
-    assign {dig3, dig2, dig1, dig0} = 1'b1111;
+    assign {dig3, dig2, dig1, dig0} = 4'b1111;
     Hex_to_7_seg disp (
         .Hex(hex),
         .a(a), .b(b), .c(c), .d(d), .e(e), .f(f), .g(g)

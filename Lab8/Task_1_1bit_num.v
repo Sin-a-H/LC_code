@@ -13,7 +13,7 @@ module top_module_extended(
     output wire colon                   //ACTIVE LOW
     );
 
-    assign {dig3, dig2, dig1, dig0} = 1'b1111;
+    assign {dig3, dig2, dig1, dig0} = 4'b1111;
     Hex_to_7_seg disp (
         .Hex(4'b0010),
         .a(a), .b(b), .c(c), .d(d), .e(e), .f(f), .g(g)
